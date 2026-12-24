@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="sayfa-basligi">Türkiye Bilgi Yarışması</title>
+  <link id="sayfa-ikon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M12 34 L24 23 L38 27 L52 21 L49 38 L34 44 L18 41 Z' fill='%2338bdf8'/%3E%3Ccircle cx='35' cy='31' r='4' fill='%23f8fafc'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="oyun-kutusu">
+    <header>
+      <div class="ust-satir">
+        <div class="marka-alani">
+          <svg class="uygulama-logo" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
+            <path d="M11 35 L24 23 L39 27 L53 20 L49 39 L34 45 L17 42 Z" fill="#38bdf8" />
+            <circle cx="35" cy="31" r="4.5" fill="#0f172a" />
+            <circle cx="35" cy="31" r="2" fill="#f8fafc" />
+          </svg>
+          <h1 id="uygulama-ismi">Türkiye Bilgi Yarışması</h1>
+        </div>
+
+        <div class="ayarlar-kapsayici">
+          <button id="ayarlar-buton" type="button">⚙️ Ayarlar</button>
+          <div id="ayarlar-menu" class="ayarlar-menu">
+            <button id="ses-buton" type="button">🔊 Ses Açık</button>
+            <button id="hakkinda-buton" type="button">ℹ️ Hakkında</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bilgiler">
+        <span>Puan: <b id="puan">0</b></span>
+        <span>Can: <b id="can">3</b></span>
+      </div>
+    </header>
+
+    <main>
+      <div class="soru-alani">
+        <p id="soru-metni">Soru yükleniyor...</p>
+        <div class="soru-butonlari">
+          <button id="devam-buton" type="button" style="display: none;">Devam Et</button>
+          <button id="tekrar-buton" type="button" style="display: none;">Tekrar Oyna</button>
+        </div>
+      </div>
+
+      <div class="harita-ust-bilgi">
+        <span>Seçilen / Üzerindeki İl: <b id="secili-il">-</b></span>
+      </div>
+
+      <div id="harita-alani">
+        <svg id="turkiye-svg" viewBox="0 0 1000 500" aria-label="Türkiye Haritası">
+          <rect x="0" y="0" width="1000" height="500" rx="12" fill="#0b1324" />
+          <g id="iller-grubu"></g>
+          <g id="isimler-grubu"></g>
+        </svg>
+      </div>
+    </main>
+  </div>
+
+  <div id="hakkinda-pencere" class="pencere-arka-plan" aria-hidden="true">
+    <div class="pencere-kutusu" role="dialog" aria-modal="true" aria-labelledby="pencere-baslik">
+      <div class="pencere-ust">
+        <h2 id="pencere-baslik">Hakkında</h2>
+        <button id="hakkinda-kapat" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div id="hakkinda-icerik" class="pencere-icerik"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

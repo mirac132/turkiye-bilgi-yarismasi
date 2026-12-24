@@ -1,0 +1,342 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px;
+  font-weight: 600;
+}
+
+.oyun-kutusu {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 1080px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+}
+
+.ust-satir {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.marka-alani {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.uygulama-logo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(56, 189, 248, 0.25));
+}
+
+header h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #38bdf8;
+  text-align: center;
+}
+
+.ayarlar-kapsayici {
+  position: relative;
+}
+
+.ayarlar-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: #0f172a;
+  border: 1px solid #475569;
+  border-radius: 12px;
+  padding: 10px;
+  min-width: 180px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  z-index: 50;
+}
+
+.ayarlar-menu.acik {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bilgiler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.bilgiler span {
+  background: #0f172a;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #334155;
+}
+
+button {
+  background: #38bdf8;
+  color: #0f172a;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+button:hover {
+  background: #7dd3fc;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+#devam-buton {
+  background: #22c55e;
+  color: #052e16;
+}
+
+#devam-buton:hover {
+  background: #4ade80;
+}
+
+#ayarlar-buton,
+#ses-buton,
+#hakkinda-buton {
+  background: #334155;
+  color: #f8fafc;
+  width: 100%;
+}
+
+#ayarlar-buton {
+  width: auto;
+}
+
+#ayarlar-buton:hover,
+#ses-buton:hover,
+#hakkinda-buton:hover {
+  background: #475569;
+}
+
+.soru-alani {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+#soru-metni {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+
+.soru-butonlari {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.harita-ust-bilgi {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+#secili-il {
+  color: #38bdf8;
+  font-weight: 800;
+}
+
+#harita-alani {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+#turkiye-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: manipulation;
+}
+
+.il-sinir {
+  stroke: #0f172a;
+  stroke-width: 1.1;
+  cursor: pointer;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.il-sinir:hover {
+  filter: brightness(1.22);
+}
+
+.il-sinir.il-dogru {
+  fill: #16a34a !important;
+}
+
+.il-sinir.il-yanlis {
+  fill: #dc2626 !important;
+}
+
+.il-adi-svg {
+  font-size: 10px;
+  font-weight: 800;
+  fill: #ffffff;
+  stroke: #0f172a;
+  stroke-width: 2.6;
+  paint-order: stroke fill;
+  pointer-events: none;
+  user-select: none;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.pencere-arka-plan {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.72);
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.pencere-arka-plan.acik {
+  display: flex;
+}
+
+.pencere-kutusu {
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.pencere-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.pencere-ust h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #38bdf8;
+}
+
+#hakkinda-kapat {
+  background: #334155;
+  color: #f8fafc;
+  padding: 6px 12px;
+  font-size: 0.95rem;
+}
+
+#hakkinda-kapat:hover {
+  background: #475569;
+}
+
+.pencere-icerik {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+.pencere-icerik p strong {
+  color: #38bdf8;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .oyun-kutusu {
+    padding: 12px;
+  }
+
+  .ust-satir {
+    flex-wrap: wrap;
+  }
+
+  .uygulama-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  header h1 {
+    font-size: 1.42rem;
+  }
+
+  #soru-metni {
+    font-size: 1.12rem;
+  }
+
+  .bilgiler {
+    font-size: 0.96rem;
+    gap: 8px;
+  }
+
+  .harita-ust-bilgi {
+    font-size: 0.98rem;
+  }
+
+  .il-adi-svg {
+    font-size: 8.5px;
+  }
+}
